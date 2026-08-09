@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('user_type', ['employer', 'job_seeker']);
             $table->rememberToken();
             $table->timestamps();
         });
