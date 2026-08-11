@@ -23,11 +23,12 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required|string|max:60',
-            'email'=>'required|email|unique:users',
-            'password'=>'required|min:8|confirmed',
-            'user_type'=>'required|in:employer,job_seeker',
-            'company_name'=>'required_if:user_type,employer'
+            'name' => 'required|string|max:60',
+            'email' => 'required|email|string|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+            'user_type' => 'required|in:employer,job_seeker',
+            'device_name' => 'required|string|max:255',
+            'company_name' => 'required_if:user_type,employer|string|max:255',
         ];
     }
 }
