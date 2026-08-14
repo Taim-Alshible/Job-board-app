@@ -27,8 +27,8 @@ class RegisterRequest extends FormRequest
             'email' => 'required|email|string|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'user_type' => 'required|in:employer,job_seeker',
+            'company_name' => 'required_if:user_type,employer|prohibited_if:user_type,job_seeker|string|max:255',
             'device_name' => 'required|string|max:255',
-            'company_name' => 'required_if:user_type,employer|string|max:255',
         ];
     }
 }
