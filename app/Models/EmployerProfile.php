@@ -13,7 +13,8 @@ class EmployerProfile extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function jobPosts(){
+    public function jobPosts()
+    {
         return $this->hasMany(JobPost::class);
     }
 }

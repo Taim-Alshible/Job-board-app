@@ -36,24 +36,26 @@ class AuthService
         ];
     }
 
-    public function login(array $data): array{
+    public function login(array $data): array
+    {
         $user = User::where('email', $data['email'])->first();
-        if(!$user || !Hash::check($data['password'], $user->password)){
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'meassage' => ['The provided credentials are incorrect.']
+                'meassage' => ['The provided credentials are incorrect.'],
             ]);
         }
 
         $token = $user->createToken($data['device_name'])->plainTextToken;
 
         return [
-            'user'=>$user,
-            'token'=>$token,
+            'user' => $user,
+            'token' => $token,
         ];
-        
+
     }
 
-    public function logout(User $user): void{
+    public function logout(User $user): void
+    {
         $user->currentAccessToken()->delete();
     }
 }

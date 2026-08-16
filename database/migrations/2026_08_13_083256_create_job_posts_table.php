@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('description');
             $table->enum('job_type', ['full_time', 'part_time']);
             $table->enum('work_mode', ['indoor', 'remote']);
-            $table->string('location');
+            $table->string('location')->nullable();
             $table->integer('min_experience');
             $table->integer('max_experience');
             $table->float('min_salary');

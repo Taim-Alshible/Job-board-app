@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Services\AuthService;
-use App\Http\Requests\LoginRequest;
 use Illuminate\Http\Request;
 
 class AuthController extends Controller
@@ -22,9 +22,11 @@ class AuthController extends Controller
             'token' => $result['token']], 201);
     }
 
-    public function login(LoginRequest $request){
+    public function login(LoginRequest $request)
+    {
         $data = $request->validated();
         $result = $this->authService->login($data);
+
         return response()->json([
             'message' => 'Logged in succesfully',
             'user' => $result['user'],
@@ -32,12 +34,12 @@ class AuthController extends Controller
         ], 200);
     }
 
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         $this->authService->logout($request->user());
 
         return response()->json([
-            'message'=>'Logged out succesfully'
-        ],200);
+            'message' => 'Logged out succesfully',
+        ], 200);
     }
 }
-
