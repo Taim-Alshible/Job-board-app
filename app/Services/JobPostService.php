@@ -4,6 +4,7 @@ namespace App\Services;
 use App\Models\JobPost;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Collection;
 
 class JobPostService {
   public function store(array $data, User $user): JobPost
@@ -29,5 +30,16 @@ class JobPostService {
     });
 
     return $job_post;
+  }
+
+  public function index(array $filters): Collection
+  {
+    $jobPost = JobPost::query()->when($filters['job_type'] ?? null, function ($query, $jobType){
+      $query->where('job_type', $jobType);
+    })->when($filters['work_mode'] ?? null, function ($query, $workMode){
+      $query->where('work_mode', $workMode);
+    })->get();
+
+    return $jobPost;
   }
 }

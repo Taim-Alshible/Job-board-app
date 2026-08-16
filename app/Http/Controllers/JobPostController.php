@@ -19,4 +19,12 @@ class JobPostController extends Controller
             'result' => $result,
         ],201);
     }
+
+    public function index(Request $request){
+        $filters = $request->only(['job_type', 'work_mode']);
+        $result = $this->jobPostService->index($filters);
+        return response()->json([
+            'job posts' => $result
+        ], 200);
+    }
 }

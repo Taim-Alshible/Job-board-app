@@ -13,4 +13,6 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
+Route::get('/job-posts', [JobPostController::class, 'index'])->middleware('auth:sanctum');
+Route::get('job-posts/{JobPost}', [JobPostController::class, 'show'])->middleware('auth:sanctum');
 Route::post('/job-posts', [JobPostController::class, 'store'])->middleware('auth:sanctum');
