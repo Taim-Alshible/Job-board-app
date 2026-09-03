@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class UpdateJobPostRequest extends FormRequest
 {
@@ -27,7 +28,7 @@ class UpdateJobPostRequest extends FormRequest
             'description' =>'sometimes|string|max:5000',
             'job_type' => 'sometimes|in:full_time,part_time',
             'work_mode' => 'sometimes|in:indoor,remote',
-            'location' => 'sometimes|string|required_if:work_mode,indoor|prohibited_if:work_mode,remote',
+            'location' => 'sometimes|string',
             'min_experience' =>'sometimes|integer',
             'max_experience' =>'sometimes|integer|gte:min_experience',
             'min_salary' => 'sometimes|numeric',
@@ -37,4 +38,26 @@ class UpdateJobPostRequest extends FormRequest
             'skills.*' => 'exists:skills,id',
         ];
     }
+
+    public function after(): array
+    {
+       return [
+        function (Validator $validator)
+        {
+            $work_mode = $this->input('work_mode')??$this->route('jobPost')->work_mode;
+            $location = $this->input('location') ?? $this->route('jobPost')->location;
+
+            if($work_mode == 'indoor' && empty($location))
+                {
+                    $validator->errors()->add('location', 'Location can  not be empty !');
+                }
+
+            if($work_mode=='remote' && !empty($location))
+                {
+                    $validator->errors()->add('location', 'Location should be empty !');
+                }
+        }
+       ];
+    }
+    
 }
