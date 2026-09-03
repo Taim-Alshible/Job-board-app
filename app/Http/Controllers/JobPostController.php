@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Services\JobPostService;
 use App\Http\Requests\StoreJobPostRequest;
+use App\Models\JobPost;
 
 class JobPostController extends Controller
 {
@@ -26,5 +27,11 @@ class JobPostController extends Controller
         return response()->json([
             'job posts' => $result
         ], 200);
+    }
+
+    public function show(JobPost $jobPost){
+        $jobPost->load(['employerProfile', 'skills']);
+
+        return response()->json(['job post'=>$jobPost], 200);
     }
 }
