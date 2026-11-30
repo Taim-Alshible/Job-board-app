@@ -17,4 +17,9 @@ class JobPost extends Model
     {
         return $this->belongsTo(EmployerProfile::class);
     }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 }

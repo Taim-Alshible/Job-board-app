@@ -4,7 +4,7 @@ namespace App\Services;
 use App\Models\JobPost;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class JobPostService {
   public function store(array $data, User $user): JobPost
@@ -32,14 +32,31 @@ class JobPostService {
     return $job_post;
   }
 
-  public function index(array $filters): Collection
+  public function index(array $filters): LengthAwarePaginator
   {
     $jobPost = JobPost::query()->when($filters['job_type'] ?? null, function ($query, $jobType){
       $query->where('job_type', $jobType);
     })->when($filters['work_mode'] ?? null, function ($query, $workMode){
       $query->where('work_mode', $workMode);
-    })->get();
+    })->paginate(10);
 
     return $jobPost;
+  }
+
+  public function update(array $data, JobPost $jobPost): JobPost
+  {
+    DB::transaction(function () use ($data, $jobPost){  
+    $jobPost->update($data);
+    $skills = $data['skills'] ?? null;
+    if(!empty($skills)){
+    $jobPost->skills()->sync($skills);
+    }
+    });
+    return $jobPost;
+  }
+
+  public function destroy(JobPost $jobPost): void
+  {
+    $jobPost->delete();
   }
 }

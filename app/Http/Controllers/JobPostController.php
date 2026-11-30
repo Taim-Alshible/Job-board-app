@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Services\JobPostService;
 use App\Http\Requests\StoreJobPostRequest;
+use App\Http\Requests\UpdateJobPostRequest;
 use App\Models\JobPost;
 
 class JobPostController extends Controller
@@ -33,5 +34,25 @@ class JobPostController extends Controller
         $jobPost->load(['employerProfile', 'skills']);
 
         return response()->json(['job post'=>$jobPost], 200);
+    }
+
+    public function update(UpdateJobPostRequest $request, JobPost $jobPost)
+    {
+        $data = $request->validated();
+        $result = $this->jobPostService->update($data, $jobPost);
+        return  response()->json([
+            'message' => 'job post updated successfully',
+            'job post' => $result
+        ], 200);
+    }
+
+
+    public function destroy(JobPost $jobPost)
+    {
+        $this->authorize('delete', $jobPost);
+        $this->jobPostService->destroy($jobPost);
+        return response()->json([
+            'message' => 'job post deleted successfully',
+        ], 200);
     }
 }

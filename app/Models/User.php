@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(EmployerProfile::class);
     }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 }
